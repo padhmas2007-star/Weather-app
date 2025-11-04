@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather Info – SDG 13: Climate Action</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>🌍 Weather Information</h1>
+        <p><strong>Supporting SDG 13:</strong> Climate Action</p>
+
+        <form method="POST">
+            <input type="text" name="city" placeholder="Enter city name" required>
+            <button type="submit">Get Weather</button>
+        </form>
+
+        {% if weather %}
+            {% if weather.error %}
+                <p class="error">{{ weather.error }}</p>
+            {% else %}
+                <div class="result">
+                    <h2>{{ weather.city }}, {{ weather.country }}</h2>
+                    <p>🌡️ Temperature: {{ weather.temperature }} °C</p>
+                    <p>💧 Humidity: {{ weather.humidity }} %</p>
+                    <p>🌤️ Condition: {{ weather.description }}</p>
+                </div>
+            {% endif %}
+        {% endif %}
+    </div>
+</body>
+</html>
